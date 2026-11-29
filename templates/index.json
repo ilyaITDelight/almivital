@@ -204,7 +204,7 @@
     "featured_collection_M9e9aL": {
       "type": "featured-collection",
       "settings": {
-        "collection": "tv-angebote",
+        "collection": "flash-sale",
         "product_list": [],
         "products_to_show": 4,
         "horizontal_scroll": false,
@@ -212,7 +212,7 @@
         "show_view_all": true,
         "show_divider": true,
         "enable_drag": true,
-        "heading": "TV-Angebote",
+        "heading": "Flash Sale %",
         "heading_size": "h1",
         "heading_alignment": "center",
         "heading_tag": "h2",

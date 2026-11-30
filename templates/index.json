@@ -43,6 +43,7 @@
         "image_KKbFkM": {
           "type": "image",
           "name": "Flash Sale",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Flashsale.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Flashsale-mobil.jpg",
@@ -98,7 +99,6 @@
         "image_APa6YW": {
           "type": "image",
           "name": "November",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-November.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-November-mobil.jpg",
@@ -203,6 +203,7 @@
     },
     "featured_collection_M9e9aL": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
         "collection": "flash-sale",
         "product_list": [],

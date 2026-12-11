@@ -39,6 +39,34 @@
             "highlight_style": "marker"
           }
         },
+        "image_KKRiaY": {
+          "type": "image",
+          "name": "3. Advent",
+          "disabled": true,
+          "settings": {
+            "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_3.jpg",
+            "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_3-mobil.jpg",
+            "image_position": "center center",
+            "text_box_position": "middle-left",
+            "subheading": "Adventsangebot am 13.12.2026",
+            "subheading_size": "h4",
+            "heading": "Da packen wir Ihnen was dazu. Gratis*",
+            "heading_size": "h0",
+            "heading_tag": "h2",
+            "text": "Zum 3. Advent haben wir uns eine besondere Aktion überlegt: Zu jeder Bestellung ab 49€ legen wir eine <strong>BienenTopf Handcreme 100ml im Wert von 14,99€ gratis</strong>* dazu. (Hinweis: Die Handcreme wird erst im Kassenbereich angezeigt!) Die Aktion ist nicht mit anderen Rabatten kombinierbar und gilt nur solange der Vorrat reicht.",
+            "text_size": "typeset2",
+            "button_label": "",
+            "button_link": "",
+            "button_size": "large",
+            "button_style_secondary": false,
+            "button_alt_label": "Jetzt einkaufen",
+            "button_alt_link": "shopify://collections/all",
+            "button_alt_size": "medium",
+            "button_alt_style_secondary": false,
+            "enable_highlight": false,
+            "highlight_style": "marker"
+          }
+        },
         "image_KKbFkM": {
           "type": "image",
           "name": "Flash Sale",
@@ -153,6 +181,7 @@
       },
       "block_order": [
         "image_7N86aD",
+        "image_KKRiaY",
         "image_KKbFkM",
         "image_9U8QJj",
         "image_APa6YW",

@@ -126,6 +126,7 @@
   .adv-step__num{width:54px;height:54px;border-radius:50%;background:var(--pink);color:#fff;font-weight:800;font-size:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 8px 18px rgba(165,69,106,.3)}
   .adv-step h3{font-size:18px;font-weight:700}
   .adv-step p{margin-top:8px!important;font-size:16px}
+  .adv-nocode svg{flex:0 0 auto}
   .adv-nocode{display:inline-flex;align-items:center;gap:10px;margin-top:30px;background:var(--pink-soft);color:var(--pink-dark);font-weight:700;border-radius:999px;padding:10px 20px}
 
   /* Produkte */
@@ -206,12 +207,12 @@
       <div class="adv-hero__text">
         <span class="adv-eyebrow">🎄 Unser Geschenk zum 3. Advent</span>
         <h1>Da packen wir Ihnen was dazu. <em>Gratis!*</em></h1>
-        <p class="adv-hero__sub">Zu jeder Bestellung ab <strong>49 €</strong> schenken wir Ihnen eine <strong>BienenTopf Handcreme, 100&nbsp;ml</strong>, im Wert von <strong>14,99 €</strong>. Reichhaltige Pflege für Ihre Hände, gerade jetzt in der kalten Jahreszeit.</p>
+        <p class="adv-hero__sub">Zu jeder Bestellung ab <strong>49 €</strong> schenken wir Ihnen eine <strong>BienenTopf Handcreme, 100&nbsp;ml</strong>, im Wert von <strong>14,99 €</strong>. Reichhaltige Pflege für Ihre Hände, gerade jetzt in der kalten Jahreszeit.</p>
 
         <div class="adv-price">
           <span class="adv-price__old">{{ cream_variant.price | default: 1499 | money }}</span>
-          <span class="adv-price__new">0,00 €</span>
-          <span class="adv-price__note">ab 49 € Bestellwert</span>
+          <span class="adv-price__new">0,00 €</span>
+          <span class="adv-price__note">ab 49 € Bestellwert</span>
         </div>
 
         <div class="adv-countdown adv-only-active" aria-live="off">
@@ -237,17 +238,17 @@
         <ul class="adv-trust">
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kein Code nötig</li>
           <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automatisch im Warenkorb</li>
-          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Versandkostenfrei ab 39 €</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Versandkostenfrei ab 39 €</li>
         </ul>
       </div>
 
       <div class="adv-hero__media">
         {%- if hero != blank -%}
-          {{ hero | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 750, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: 'BienenTopf Handcreme wird ins Paket gelegt: ab 49 € gratis' }}
+          {{ hero | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '500, 750, 1000, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: 'BienenTopf Handcreme wird ins Paket gelegt: ab 49 € gratis' }}
         {%- elsif cream.featured_image -%}
           {{ cream.featured_image | image_url: width: 1000 | image_tag: loading: 'eager', alt: 'BienenTopf Handcreme' }}
         {%- endif -%}
-        <div class="adv-hero__ribbon">Wert <span>14,99 €</span>, für Sie gratis</div>
+        <div class="adv-hero__ribbon">Wert <span>14,99 €</span>, für Sie gratis</div>
       </div>
     </div>
   </section>
@@ -264,11 +265,11 @@
         </div>
         <div class="adv-glance__item">
           <div class="adv-glance__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
-          <span class="adv-glance__big">14,99 €</span><span class="adv-glance__small">Wert, den Sie sparen</span>
+          <span class="adv-glance__big">14,99 €</span><span class="adv-glance__small">Wert, den Sie sparen</span>
         </div>
         <div class="adv-glance__item">
           <div class="adv-glance__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></div>
-          <span class="adv-glance__big">ab 49 €</span><span class="adv-glance__small">Bestellwert, bei jeder Bestellung</span>
+          <span class="adv-glance__big">ab 49 €</span><span class="adv-glance__small">Bestellwert, bei jeder Bestellung</span>
         </div>
         <div class="adv-glance__item">
           <div class="adv-glance__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
@@ -289,7 +290,7 @@
         <div class="adv-letter__candles" aria-hidden="true">🕯️🕯️🕯️</div>
         <h2 class="adv-h2">Schon brennt die dritte Kerze</h2>
         <p>Weihnachten rückt immer näher! Ich hoffe, Sie verbringen diesen 3. Advent mit Menschen, die Ihnen am Herzen liegen, und finden zwischen den vielen Vorbereitungen auch ein wenig Zeit für sich selbst. Denn gerade jetzt sollten wir nicht vergessen, die schönen Momente zu genießen, gemeinsam zu lachen und auch einmal die Füße hochzulegen.</p>
-        <p>Deshalb möchte ich Ihnen zum 3. Advent eine kleine Freude machen: Zu jeder Bestellung ab 49 € schenken wir Ihnen unsere BienenTopf Handcreme. Vielleicht möchten Sie ohnehin noch Ihre ALMIVITAL Lieblingsprodukte nachbestellen oder einem lieben Menschen zu Weihnachten eine Freude machen. Dann legen wir Ihnen dieses kleine Adventsgeschenk sehr gerne mit ins Paket!</p>
+        <p>Deshalb möchte ich Ihnen zum 3. Advent eine kleine Freude machen: Zu jeder Bestellung ab 49 € schenken wir Ihnen unsere BienenTopf Handcreme. Vielleicht möchten Sie ohnehin noch Ihre ALMIVITAL Lieblingsprodukte nachbestellen oder einem lieben Menschen zu Weihnachten eine Freude machen. Dann legen wir Ihnen dieses kleine Adventsgeschenk sehr gerne mit ins Paket!</p>
         <p class="adv-letter__sign">Herzliche Adventsgrüße<strong>Ihr Felix Neumann</strong>Gründer und Geschäftsführer von ALMIVITAL</p>
       </div>
     </div>
@@ -302,7 +303,7 @@
         {%- if cream.featured_image -%}
           {{ cream.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '450, 700, 900', sizes: '(min-width: 990px) 540px, 90vw', alt: 'ALMIVITAL BienenTopf Handcreme 100 ml' }}
         {%- endif -%}
-        <div class="adv-spot__badge"><small>Ab 49 €</small><span>GRATIS</span><small>Wert 14,99 €</small></div>
+        <div class="adv-spot__badge"><small>Ab 49 €</small><span>GRATIS</span><small>Wert 14,99 €</small></div>
       </div>
       <div>
         <span class="adv-eyebrow">✨ Pflege, die man spürt</span>
@@ -317,7 +318,7 @@
         <p class="adv-spot__tip"><strong>Unser Tipp:</strong> Nach jedem Händewaschen eine kleine Menge auftragen und sanft einmassieren. Die Tube passt in jede Handtasche.</p>
         <div class="adv-spot__price">
           <span class="old">{{ cream_variant.price | default: 1499 | money }}</span>
-          <span class="new">0,00 € ab 49 € Bestellwert</span>
+          <span class="new">0,00 € ab 49 € Bestellwert</span>
           {%- if cream_variant.unit_price_measurement -%}
             <span class="unit">Regulärer Grundpreis: {{ cream_variant.unit_price | money }} / {% if cream_variant.unit_price_measurement.reference_value != 1 %}{{ cream_variant.unit_price_measurement.reference_value }} {% endif %}{{ cream_variant.unit_price_measurement.reference_unit }}</span>
           {%- endif -%}
@@ -338,7 +339,7 @@
       <h2 class="adv-h2">In drei Schritten zu Ihrer Gratis-Handcreme</h2>
       <div class="adv-steps">
         <div class="adv-step"><div class="adv-step__num">1</div><h3>Lieblingsprodukte wählen</h3><p>Legen Sie Ihre ALMIVITAL Produkte in den Warenkorb, ganz wie gewohnt.</p></div>
-        <div class="adv-step"><div class="adv-step__num">2</div><h3>Ab 49 € legen wir sie dazu</h3><p>Sobald Ihr Warenkorb 49 € erreicht, liegt die BienenTopf Handcreme automatisch mit 0,00 € darin.</p></div>
+        <div class="adv-step"><div class="adv-step__num">2</div><h3>Ab 49 € legen wir sie dazu</h3><p>Sobald Ihr Warenkorb 49 € erreicht, liegt die BienenTopf Handcreme automatisch mit 0,00 € darin.</p></div>
         <div class="adv-step"><div class="adv-step__num">3</div><h3>Bestellen und freuen</h3><p>Bestellung abschließen, und die Handcreme kommt als Geschenk mit in Ihr Paket.</p></div>
       </div>
       <div class="adv-nocode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Sie müssen nichts extra bestellen und keinen Code eingeben</div>
@@ -351,7 +352,7 @@
       <span class="adv-eyebrow">💝 Beliebt bei unseren Kundinnen und Kunden</span>
       <h2 class="adv-h2">Ihre Lieblingsprodukte, die Handcreme gibt's dazu</h2>
       <p class="adv-lead">Füllen Sie jetzt Ihre Vorräte auf oder finden Sie ein Weihnachtsgeschenk für einen lieben Menschen.</p>
-      <div class="adv-example">Zum Beispiel: Moorsalbe + Gelenkfit Gel = 51,98 € → <b>Handcreme gratis dazu</b></div>
+      <div class="adv-example">Zum Beispiel: Moorsalbe + Gelenkfit Gel = 51,98 € → <b>Handcreme gratis dazu</b></div>
 
       <div class="adv-progress adv-only-active" data-adv-progress hidden>
         <div class="adv-progress__text" data-adv-progress-text></div>
@@ -399,7 +400,7 @@
     <div class="adv-wrap">
       <span class="adv-eyebrow" style="color:#fff">🎄 Nur bis 19.12.2026</span>
       <h2 class="adv-h2">Gönnen Sie sich und Ihren Liebsten etwas Gutes</h2>
-      <p>Genießen Sie die gemeinsame Zeit und lassen Sie es sich gut gehen. Wir legen Ihnen die BienenTopf Handcreme im Wert von 14,99 € sehr gerne mit ins Paket, solange der Vorrat reicht.</p>
+      <p>Genießen Sie die gemeinsame Zeit und lassen Sie es sich gut gehen. Wir legen Ihnen die BienenTopf Handcreme im Wert von 14,99 € sehr gerne mit ins Paket, solange der Vorrat reicht.</p>
       <a class="adv-btn adv-btn--light" href="#lieblingsprodukte">Jetzt bestellen &amp; Gratis-Handcreme sichern</a>
     </div>
   </section>
@@ -414,7 +415,7 @@
       <div class="adv-faq">
         <details>
           <summary>Muss ich die Handcreme extra bestellen oder einen Code eingeben?</summary>
-          <p>Nein. Sobald Ihr Warenkorb einen Bestellwert von 49 € erreicht, legen wir die BienenTopf Handcreme automatisch hinzu. Sie sehen sie im Warenkorb und an der Kasse mit 0,00 €.</p>
+          <p>Nein. Sobald Ihr Warenkorb einen Bestellwert von 49 € erreicht, legen wir die BienenTopf Handcreme automatisch hinzu. Sie sehen sie im Warenkorb und an der Kasse mit 0,00 €.</p>
         </details>
         <details>
           <summary>Was zählt zum Bestellwert?</summary>
@@ -430,11 +431,11 @@
         </details>
         <details>
           <summary>Was passiert, wenn ich Artikel wieder aus dem Warenkorb nehme?</summary>
-          <p>Fällt Ihr Bestellwert unter 49 €, wird die Handcreme automatisch wieder entfernt. Sobald Sie wieder 49 € erreichen, ist sie zurück.</p>
+          <p>Fällt Ihr Bestellwert unter 49 €, wird die Handcreme automatisch wieder entfernt. Sobald Sie wieder 49 € erreichen, ist sie zurück.</p>
         </details>
       </div>
       <div class="adv-terms">
-        <strong>Aktionsbedingungen:</strong> Gültig vom 13.12. bis einschließlich 19.12.2026 im Onlineshop almivital.de bei einem Bestellwert ab 49 € (inkl. MwSt., ohne Versandkosten und Geschenkgutscheine). Sie erhalten eine BienenTopf Handcreme, 100 ml, im Wert von 14,99 € gratis zu Ihrer Bestellung. Die Gratiszugabe wird automatisch in den Warenkorb gelegt und im Kassenbereich angezeigt. Eine Handcreme pro Bestellung. Nicht mit anderen Rabatten oder Gutscheincodes kombinierbar. Nur solange der Vorrat reicht. Keine Barauszahlung.
+        <strong>Aktionsbedingungen:</strong> Gültig vom 13.12. bis einschließlich 19.12.2026 im Onlineshop almivital.de bei einem Bestellwert ab 49 € (inkl. MwSt., ohne Versandkosten und Geschenkgutscheine). Sie erhalten eine BienenTopf Handcreme, 100 ml, im Wert von 14,99 € gratis zu Ihrer Bestellung. Die Gratiszugabe wird automatisch in den Warenkorb gelegt und im Kassenbereich angezeigt. Eine Handcreme pro Bestellung. Nicht mit anderen Rabatten oder Gutscheincodes kombinierbar. Nur solange der Vorrat reicht. Keine Barauszahlung.
       </div>
     </div>
   </section>
@@ -468,7 +469,7 @@
   }
   if (tick()) { var timer = setInterval(function () { if (!tick()) clearInterval(timer); }, 1000); }
 
-  // Fortschritt bis 49 €
+  // Fortschritt bis 49 €
   var boxes = root.querySelectorAll('[data-adv-progress]');
   function threshold() {
     var rate = parseFloat(window.Shopify && Shopify.currency && Shopify.currency.rate) || 1;

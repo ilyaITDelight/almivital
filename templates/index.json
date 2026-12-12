@@ -15,6 +15,7 @@
         "image_7N86aD": {
           "type": "image",
           "name": "2. Advent",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_2.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_2-mobil.jpg",
@@ -42,7 +43,6 @@
         "image_KKRiaY": {
           "type": "image",
           "name": "3. Advent",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_3.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_3-mobil.jpg",
@@ -154,6 +154,7 @@
         "image_BE3Ayh": {
           "type": "image",
           "name": "Lieblingsset",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Individuelles-Set.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Individuelles-Set-mobil.jpg",

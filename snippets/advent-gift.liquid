@@ -4,6 +4,7 @@
   zusammen mindestens 49 € (brutto, nach Rabatten) kosten, und entfernt sie wieder,
   wenn der Wert darunter fällt, die Aktion vorbei ist oder die Handcreme nicht
   kostenlos ist (z. B. weil ein Rabattcode statt des Geschenk-Rabatts greift).
+  Ist die Handcreme ausverkauft, wird sie still nicht hinzugefügt (kein Fehler für Kunden).
   Den Preis von 0 € setzt der automatische Rabatt "Geschenk zum 3. Advent".
   Einbinden in layout/theme.liquid direkt vor </body>:  {% render 'advent-gift' %}
 {%- endcomment -%}
@@ -23,6 +24,8 @@
   var origFetch = window.fetch.bind(window);
   var busy = false, again = false;
   var BLOCK_KEY = 'adventGiftBlocked';
+  var SOLD_OUT_KEY = 'adventGiftSoldOut';
+  var addAttempts = 0;
 
   function inWindow() { var n = new Date(); return n >= CONFIG.start && n <= CONFIG.end; }
   function isGift(item) { return item.properties && item.properties[CONFIG.property]; }
@@ -84,6 +87,7 @@
       var codes = (cart.discount_codes || []).filter(function (d) { return d.applicable; });
       var sig = signature(cart);
       var blocked = sessionStorage.getItem(BLOCK_KEY) === sig;
+      var soldOut = sessionStorage.getItem(SOLD_OUT_KEY) === '1';
       var eligible = inWindow() && value >= CONFIG.threshold && !ownCream && codes.length === 0 && !blocked;
 
       // Geschenk vorhanden, aber nicht (mehr) berechtigt, doppelt, oder nicht kostenlos -> entfernen
@@ -98,11 +102,14 @@
           return p.then(function () { return post('cart/change.js', { id: g.key, quantity: 0 }); });
         }, Promise.resolve()).then(function (res) { render(res && res.sections); });
       }
-      if (eligible && gifts.length === 0) {
+      // Ausverkauft oder Hinzufügen schlägt fehl -> in dieser Sitzung nicht erneut versuchen
+      if (eligible && gifts.length === 0 && !soldOut && addAttempts < 2) {
+        addAttempts++;
         var props = {}; props[CONFIG.property] = 'Gratis zum 3. Advent';
         return post('cart/add.js', { items: [{ id: CONFIG.variantId, quantity: 1, properties: props }] })
           .then(function (res) {
-            render(res && res.sections);
+            if (!res || res.status) { sessionStorage.setItem(SOLD_OUT_KEY, '1'); return; }
+            render(res.sections);
             again = true; // prüfen, ob die Handcreme wirklich 0 € kostet
           });
       }

@@ -20,26 +20,26 @@
 -%}
 {%- unless adv_skip -%}
 <style>
-  .adv-pop{padding:0;border:0;border-radius:22px;width:calc(100% - 32px);max-width:780px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#3b3734;box-shadow:0 30px 80px rgba(31,28,26,.35);font-family:var(--font-body-family);line-height:1.5}
+  .adv-pop{padding:0;border:0;border-radius:22px;width:calc(100% - 32px);max-width:500px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#3b3734;box-shadow:0 30px 80px rgba(31,28,26,.35);font-family:var(--font-body-family);line-height:1.5}
   .adv-pop::backdrop{background:rgba(31,28,26,.55)}
   .adv-pop[open]{animation:adv-pop-in .35s ease-out}
   @keyframes adv-pop-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
   .adv-pop *{box-sizing:border-box}
-  .adv-pop__inner{position:relative;display:grid;grid-template-columns:44% 1fr}
-  .adv-pop__media{background:#efe6dc;min-height:100%}
+  .adv-pop__inner{position:relative;display:grid;grid-template-columns:1fr}
+  .adv-pop__media{background:#efe6dc;aspect-ratio:16/9;overflow:hidden}
   .adv-pop__media img{display:block;width:100%;height:100%;object-fit:cover}
-  .adv-pop__body{padding:34px 32px 26px}
+  .adv-pop__body{padding:24px 30px 20px}
   .adv-pop__close{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1f1c1a;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
   .adv-pop__close:hover{background:#fff}
   .adv-pop__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a5456a}
-  .adv-pop__title{font-family:var(--font-heading-family);font-size:30px;font-weight:800;line-height:1.12;color:#1f1c1a;margin:10px 0 0;letter-spacing:-.01em}
+  .adv-pop__title{font-family:var(--font-heading-family);font-size:28px;font-weight:800;line-height:1.12;color:#1f1c1a;margin:10px 0 0;letter-spacing:-.01em}
   .adv-pop__title em{font-style:normal;color:#a5456a}
   .adv-pop__text{font-size:16px;margin:14px 0 0}
   .adv-pop__text strong{color:#1f1c1a}
   .adv-pop__price{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
   .adv-pop__price s{color:#8b8580}
   .adv-pop__price b{font-size:22px;color:#a5456a}
-  .adv-pop__list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;font-weight:600;color:#1f1c1a}
+  .adv-pop__list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:14px;font-weight:600;color:#1f1c1a}
   .adv-pop__list li{display:flex;align-items:center;gap:8px}
   .adv-pop__list svg{flex:0 0 auto;color:#a5456a}
   .adv-pop__timer{margin-top:16px;font-size:14px;background:#fbf7f1;border-radius:10px;padding:8px 12px;display:inline-block}
@@ -67,7 +67,7 @@
     <button type="button" class="adv-pop__close" data-adv-pop-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     <div class="adv-pop__media">
       {%- if adv_img != blank -%}
-        <img data-src="{{ adv_img | image_url: width: 800 }}" data-srcset="{{ adv_img | image_url: width: 450 }} 450w, {{ adv_img | image_url: width: 650 }} 650w, {{ adv_img | image_url: width: 800 }} 800w" sizes="(min-width: 750px) 340px, 100vw" alt="BienenTopf Handcreme im Paket: ab 49&nbsp;€ gratis" width="800" height="{{ 800 | divided_by: adv_img.aspect_ratio | round }}">
+        <img data-src="{{ adv_img | image_url: width: 800 }}" data-srcset="{{ adv_img | image_url: width: 450 }} 450w, {{ adv_img | image_url: width: 650 }} 650w, {{ adv_img | image_url: width: 800 }} 800w" sizes="(min-width: 750px) 500px, 100vw" alt="BienenTopf Handcreme im Paket: ab 49&nbsp;€ gratis" width="800" height="{{ 800 | divided_by: adv_img.aspect_ratio | round }}">
       {%- endif -%}
     </div>
     <div class="adv-pop__body">

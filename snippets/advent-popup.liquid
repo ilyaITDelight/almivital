@@ -1,0 +1,199 @@
+{%- comment -%}
+  Popup Adventsaktion (bis 19.12.2026 23:59): weist auf die Gratis-Handcreme ab 49 € hin und verlinkt die Landingpage.
+  Erscheint nach 8 Sekunden (am Desktop auch beim Verlassen der Seite nach oben), höchstens einmal pro 24 Stunden,
+  nach Klick auf "Zur Adventsaktion" gar nicht mehr. Nicht auf Warenkorb, Kundenkonto und der Landingpage selbst,
+  nicht wenn der Warenkorb schon 49 € erreicht, und erst wenn Cookie-Banner, Newsletter-Popup oder Drawer geschlossen sind.
+  Einbinden in layout/theme.liquid vor </body>:  {% render 'advent-popup' %}
+{%- endcomment -%}
+{%- liquid
+  assign adv_skip = false
+  if request.design_mode or request.page_type == 'cart' or request.page_type == 'password' or request.page_type == 'gift_card' or request.page_type contains 'customers'
+    assign adv_skip = true
+  endif
+  if template.suffix == 'adventsgeschenk'
+    assign adv_skip = true
+  endif
+  assign adv_img = images['Almivital-Newsletter-Adventsangebot3.jpg']
+  if adv_img == blank
+    assign adv_img = images['Almivital-Shop-Adventsangebot_3-mobil.jpg']
+  endif
+-%}
+{%- unless adv_skip -%}
+<style>
+  .adv-pop{padding:0;border:0;border-radius:22px;width:calc(100% - 32px);max-width:780px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#3b3734;box-shadow:0 30px 80px rgba(31,28,26,.35);font-family:var(--font-body-family);line-height:1.5}
+  .adv-pop::backdrop{background:rgba(31,28,26,.55)}
+  .adv-pop[open]{animation:adv-pop-in .35s ease-out}
+  @keyframes adv-pop-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .adv-pop *{box-sizing:border-box}
+  .adv-pop__inner{position:relative;display:grid;grid-template-columns:44% 1fr}
+  .adv-pop__media{background:#efe6dc;min-height:100%}
+  .adv-pop__media img{display:block;width:100%;height:100%;object-fit:cover}
+  .adv-pop__body{padding:34px 32px 26px}
+  .adv-pop__close{position:absolute;right:12px;top:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1f1c1a;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .adv-pop__close:hover{background:#fff}
+  .adv-pop__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a5456a}
+  .adv-pop__title{font-family:var(--font-heading-family);font-size:30px;font-weight:800;line-height:1.12;color:#1f1c1a;margin:10px 0 0;letter-spacing:-.01em}
+  .adv-pop__title em{font-style:normal;color:#a5456a}
+  .adv-pop__text{font-size:16px;margin:14px 0 0}
+  .adv-pop__text strong{color:#1f1c1a}
+  .adv-pop__price{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-size:14px}
+  .adv-pop__price s{color:#8b8580}
+  .adv-pop__price b{font-size:22px;color:#a5456a}
+  .adv-pop__list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;font-size:14px;font-weight:600;color:#1f1c1a}
+  .adv-pop__list li{display:flex;align-items:center;gap:8px}
+  .adv-pop__list svg{flex:0 0 auto;color:#a5456a}
+  .adv-pop__timer{margin-top:16px;font-size:14px;background:#fbf7f1;border-radius:10px;padding:8px 12px;display:inline-block}
+  .adv-pop__timer b{color:#1f1c1a}
+  .adv-pop__cta,.adv-pop a.adv-pop__cta{display:block;margin-top:18px;background:#a5456a;color:#fff!important;text-decoration:none!important;text-align:center;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;padding:16px 20px;border-radius:999px;box-shadow:0 10px 22px rgba(165,69,106,.3);transition:background .15s ease}
+  .adv-pop__cta:hover{background:#8a3557}
+  .adv-pop__later{display:block;width:100%;margin-top:10px;background:none;border:0;color:#6d6762;font-family:inherit;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px}
+  .adv-pop__fine{font-size:11px;color:#8b8580;margin:10px 0 0}
+  @media (max-width:749px){
+    .adv-pop{border-radius:18px}
+    .adv-pop__inner{grid-template-columns:1fr}
+    .adv-pop__media{aspect-ratio:16/9;min-height:0}
+    .adv-pop__body{padding:20px 20px 16px}
+    .adv-pop__title{font-size:24px}
+    .adv-pop__text{font-size:15px;margin-top:10px}
+    .adv-pop__list{grid-template-columns:1fr 1fr;font-size:13px;margin-top:10px}
+    .adv-pop__timer{margin-top:12px}
+    .adv-pop__cta{margin-top:14px;padding:14px 16px;font-size:14px}
+  }
+  @media (prefers-reduced-motion:reduce){.adv-pop[open]{animation:none}}
+</style>
+
+<dialog class="adv-pop" id="adv-pop" aria-labelledby="adv-pop-title">
+  <div class="adv-pop__inner">
+    <button type="button" class="adv-pop__close" data-adv-pop-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="adv-pop__media">
+      {%- if adv_img != blank -%}
+        <img data-src="{{ adv_img | image_url: width: 800 }}" data-srcset="{{ adv_img | image_url: width: 450 }} 450w, {{ adv_img | image_url: width: 650 }} 650w, {{ adv_img | image_url: width: 800 }} 800w" sizes="(min-width: 750px) 340px, 100vw" alt="BienenTopf Handcreme im Paket: ab 49&nbsp;€ gratis" width="800" height="{{ 800 | divided_by: adv_img.aspect_ratio | round }}">
+      {%- endif -%}
+    </div>
+    <div class="adv-pop__body">
+      <span class="adv-pop__eyebrow">🎄 Unser Geschenk zum 3. Advent</span>
+      <h2 class="adv-pop__title" id="adv-pop-title">Da packen wir Ihnen was dazu. <em>Gratis!*</em></h2>
+      <p class="adv-pop__text">Zu jeder Bestellung ab <strong>49&nbsp;€</strong> legen wir Ihnen eine <strong>BienenTopf Handcreme, 100&nbsp;ml</strong>, gratis mit ins Paket.</p>
+      <div class="adv-pop__price"><s>14,99&nbsp;€</s><b>0,00&nbsp;€</b><span>ab 49&nbsp;€ Bestellwert</span></div>
+      <ul class="adv-pop__list">
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Kein Code nötig</li>
+        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Automatisch im Warenkorb</li>
+      </ul>
+      <div class="adv-pop__timer">⏳ Nur noch <b data-adv-pop-left>bis 19.12.</b></div>
+      <a class="adv-pop__cta" href="{{ pages['adventsgeschenk'].url | default: '/pages/adventsgeschenk' }}" data-adv-pop-cta>Zur Adventsaktion</a>
+      <button type="button" class="adv-pop__later" data-adv-pop-close>Nein danke, weiter stöbern</button>
+      <p class="adv-pop__fine">* Gültig bis 19.12.2026 bei einem Bestellwert ab 49&nbsp;€, solange der Vorrat reicht. Nicht mit anderen Rabatten oder Gutscheincodes kombinierbar.</p>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var START = new Date('2026-12-12T23:00:00+01:00').getTime();
+  var END = new Date('2026-12-19T23:59:59+01:00').getTime();
+  var KEY = 'adventPopup', THRESHOLD = 4900, DELAY = 8000, REST = 24 * 3600 * 1000;
+  var now = Date.now();
+  if (now < START || now > END) return;
+  var dlg = document.getElementById('adv-pop');
+  if (!dlg || typeof dlg.showModal !== 'function' || !window.fetch) return;
+
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  var state = load();
+  if (state.clicked || (state.seen && now - state.seen < REST)) return;
+
+  var done = false, tries = 0, armed = false;
+
+  // Ist gerade etwas anderes offen (Cookie-Banner, Newsletter-Popup, Warenkorb- oder Menü-Drawer)?
+  function visible(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return false;
+    if (el.checkVisibility) return el.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true });
+    var c = getComputedStyle(el);
+    return c.visibility !== 'hidden' && c.opacity !== '0' && c.display !== 'none';
+  }
+  function busy() {
+    var ib = document.getElementById('iubenda-cs-banner');
+    if (ib && visible(ib)) return true;
+    if (document.querySelector('details[open] > summary.header__icon, details[open] > .header__icon')) return true;
+    var modals = document.querySelectorAll('[aria-modal="true"], dialog[open]');
+    for (var i = 0; i < modals.length; i++) { if (modals[i] !== dlg && visible(modals[i])) return true; }
+    var el = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2);
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (getComputedStyle(el).position === 'fixed') return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function timeLeft() {
+    var ms = END - Date.now(), d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4);
+    if (d >= 1) return d + (d === 1 ? ' Tag ' : ' Tage ') + h + ' Std.';
+    return h + ' Std. ' + m + ' Min.';
+  }
+
+  function open() {
+    if (done) return;
+    done = true;
+    var left = dlg.querySelector('[data-adv-pop-left]');
+    if (left) left.textContent = timeLeft();
+    var img = dlg.querySelector('img[data-src]');
+    var shown = false;
+    function show() {
+      if (shown) return;
+      shown = true;
+      if (busy()) { done = false; shown = false; return retry(); }
+      try { dlg.showModal(); } catch (e) { return; }
+      state.seen = Date.now(); save(state);
+    }
+    if (img && !img.getAttribute('src')) {
+      img.onload = img.onerror = show;
+      img.setAttribute('srcset', img.getAttribute('data-srcset'));
+      img.setAttribute('src', img.getAttribute('data-src'));
+      setTimeout(show, 2500);
+    } else { show(); }
+  }
+
+  function retry() {
+    if (++tries > 24) return;
+    setTimeout(attempt, 2500);
+  }
+
+  function attempt() {
+    if (done) return;
+    if (busy()) return retry();
+    fetch('/cart.js', { headers: { Accept: 'application/json' }, credentials: 'same-origin' })
+      .then(function (r) { return r.json(); })
+      .then(function (cart) {
+        var rate = parseFloat(window.Shopify && Shopify.currency && Shopify.currency.rate) || 1;
+        var value = 0, gift = false;
+        (cart.items || []).forEach(function (i) {
+          if (i.properties && i.properties._Adventsgeschenk) { gift = true; return; }
+          if (!i.gift_card) value += i.final_line_price;
+        });
+        if (gift || value >= Math.round(THRESHOLD * rate)) { done = true; return; }
+        open();
+      })
+      .catch(function () {});
+  }
+
+  function close() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg || e.target.closest('[data-adv-pop-close]')) close();
+    if (e.target.closest('[data-adv-pop-cta]')) { state.clicked = true; save(state); }
+  });
+
+  function arm() {
+    if (armed) return;
+    armed = true;
+    setTimeout(attempt, DELAY);
+    setTimeout(function () {
+      document.addEventListener('mouseout', function (e) {
+        if (!e.relatedTarget && e.clientY <= 0 && window.matchMedia('(min-width: 990px)').matches) attempt();
+      });
+    }, 3000);
+  }
+  if (document.readyState === 'complete') arm(); else window.addEventListener('load', arm);
+})();
+</script>
+{%- endunless -%}

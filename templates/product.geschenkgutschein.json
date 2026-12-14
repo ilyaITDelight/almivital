@@ -19,27 +19,6 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "kartuu_geschenkgutscheine_gutschein_GV6hib": {
-          "type": "shopify://apps/kartuu-geschenkgutscheine/blocks/gutschein/019fc90e-7c80-7d7f-99b7-0bc838f6a15a",
-          "settings": {
-            "titel": "Ihre persönliche Gutscheinkarte",
-            "einleitung": "Wählen Sie Ihr Lieblingsmotiv und schreiben Sie ein paar liebe Worte – so erscheint alles auf der Karte. Leere Felder bleiben einfach frei.",
-            "ganze_karte_immer": false,
-            "beschriftung_termin": "",
-            "hilfe_termin": "",
-            "beschriftung_empfaenger": "",
-            "hilfe_empfaenger": "",
-            "beschriftung_absender": "",
-            "hilfe_absender": "",
-            "beschriftung_grusstext": "",
-            "hilfe_grusstext": "",
-            "beschriftung_email": "",
-            "hilfe_email": "",
-            "alle_produkte": false,
-            "art_rueckfall": "wert",
-            "vorlage_rueckfall": "klassisch"
-          }
-        },
         "judge_me_reviews_preview_badge_y3JXaj": {
           "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
           "settings": {}
@@ -61,7 +40,8 @@
           }
         },
         "text_fhfR4C": {
-          "type": "text", "disabled": true,
+          "type": "text",
+          "disabled": true,
           "settings": {
             "icon": "truck",
             "text": "Lieferung innerhalb von 2-3 Werktagen",
@@ -87,6 +67,27 @@
             "swatch_type": "round",
             "enable_swatch_unavailable_click": false,
             "size_chart": ""
+          }
+        },
+        "kartuu_geschenkgutscheine_gutschein_GV6hib": {
+          "type": "shopify://apps/kartuu-geschenkgutscheine/blocks/gutschein/019fc90e-7c80-7d7f-99b7-0bc838f6a15a",
+          "settings": {
+            "titel": "Ihre persönliche Gutscheinkarte",
+            "einleitung": "Wählen Sie Ihr Lieblingsmotiv und schreiben Sie ein paar liebe Worte – so erscheint alles auf der Karte. Leere Felder bleiben einfach frei.",
+            "ganze_karte_immer": false,
+            "beschriftung_termin": "Wunschtermin für den E-Mail-Versand",
+            "hilfe_termin": "An diesem Tag erhält die beschenkte Person den Gutschein per E-Mail.",
+            "beschriftung_empfaenger": "Für wen?",
+            "hilfe_empfaenger": "Name der beschenkten Person",
+            "beschriftung_absender": "Von wem?",
+            "hilfe_absender": "Ihr Name",
+            "beschriftung_grusstext": "Ihre Grußbotschaft",
+            "hilfe_grusstext": "Ein paar liebe Worte – sie erscheinen so auf der Karte.",
+            "beschriftung_email": "E-Mail-Adresse der beschenkten Person",
+            "hilfe_email": "Dorthin senden wir den Gutschein zum Wunschtermin.",
+            "alle_produkte": false,
+            "art_rueckfall": "wert",
+            "vorlage_rueckfall": "klassisch"
           }
         },
         "hextom_sales_boost_usb_static_message_HTFgMM": {

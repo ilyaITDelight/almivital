@@ -60,7 +60,7 @@
             "button_size": "large",
             "button_style_secondary": false,
             "button_alt_label": "Jetzt einkaufen",
-            "button_alt_link": "shopify://collections/all",
+            "button_alt_link": "shopify://pages/adventsgeschenk",
             "button_alt_size": "medium",
             "button_alt_style_secondary": false,
             "enable_highlight": false,

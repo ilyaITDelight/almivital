@@ -61,7 +61,7 @@
           }
         },
         "text_fhfR4C": {
-          "type": "text",
+          "type": "text", "disabled": true,
           "settings": {
             "icon": "truck",
             "text": "Lieferung innerhalb von 2-3 Werktagen",
@@ -146,13 +146,13 @@
         }
       },
       "block_order": [
-        "kartuu_geschenkgutscheine_gutschein_GV6hib",
         "judge_me_reviews_preview_badge_y3JXaj",
         "title",
         "price",
         "text_fhfR4C",
         "countdown",
         "variant_picker",
+        "kartuu_geschenkgutscheine_gutschein_GV6hib",
         "hextom_sales_boost_usb_static_message_HTFgMM",
         "hextom_sales_boost_usb_stock_number_WiKiH4",
         "buy_buttons",

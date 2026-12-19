@@ -41,10 +41,9 @@
         },
         "text_fhfR4C": {
           "type": "text",
-          "disabled": true,
           "settings": {
-            "icon": "truck",
-            "text": "Lieferung innerhalb von 2-3 Werktagen",
+            "icon": "price_tag",
+            "text": "Aktion: 20 % Rabatt auf alle Gutscheine – wird im Warenkorb automatisch abgezogen. Sie zahlen z. B. nur 40 € für einen 50-€-Gutschein.",
             "text_style": "body"
           }
         },
@@ -75,6 +74,7 @@
             "titel": "Ihre persönliche Gutscheinkarte",
             "einleitung": "Wählen Sie Ihr Lieblingsmotiv und schreiben Sie ein paar liebe Worte – so erscheint alles auf der Karte. Leere Felder bleiben einfach frei.",
             "ganze_karte_immer": false,
+            "vorschau_als_produktbild": false,
             "beschriftung_termin": "Wunschtermin für den E-Mail-Versand",
             "hilfe_termin": "An diesem Tag erhält die beschenkte Person den Gutschein per E-Mail.",
             "beschriftung_empfaenger": "Für wen?",

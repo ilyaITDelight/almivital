@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "accessibility": {
     "account": "Konto",
@@ -201,12 +210,12 @@
     "cart": {
       "discount": {
         "button": "Anwenden",
-        "caption": "Fügen Sie einen Gutschein hinzu",
-        "title": "Gutschein",
-        "tooltip": "Gutschein wird beim Checkout abgezogen",
+        "caption": "Rabattcode eingeben",
+        "title": "Rabattcode",
+        "tooltip": "Geschenkgutscheine lösen Sie im nächsten Schritt im Checkout ein.",
         "applied": "Angewendeter Rabattcode: {{ code }}",
         "remove": "Rabatt {{ code }} entfernen",
-        "error": "Der Rabattcode kann nicht auf Ihren Warenkorb angewendet werden",
+        "error": "Dieser Rabattcode kann nicht angewendet werden. Geschenkgutscheine lösen Sie bitte im nächsten Schritt im Checkout ein.",
         "shipping_error": "Versandrabatte werden beim Checkout nach Hinzufügen einer Adresse angezeigt"
       },
       "free_shipping": {

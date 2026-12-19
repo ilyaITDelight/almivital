@@ -754,7 +754,7 @@
                   <button class="button button--full-width" type="button" data-discount-btn>
                     {{ 'general.cart.discount.button' | t }}
                   </button>
-                  <p class="discount-giftcard-hint" style="margin: 0.8rem 0 0; font-size: 0.85em; opacity: 0.75;">{{ 'general.cart.discount.tooltip' | t }}</p><div class="cart-item__error form__message errors hidden">
+                  <style>input.field__input[name="discount"]{border-radius:26px;padding-left:2rem;padding-right:2rem}textarea.field__input[name="note"]{border-radius:16px;padding:1.2rem 1.6rem}</style><p class="discount-giftcard-hint" style="margin: 0.8rem 0 0; font-size: 0.85em; opacity: 0.75;">{{ 'general.cart.discount.tooltip' | t }}</p><div class="cart-item__error form__message errors hidden">
                       {% render 'icon', icon: 'error' %}
                       <span class="cart-item__error-text"></span>
                   </div>

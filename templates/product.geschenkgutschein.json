@@ -90,14 +90,6 @@
             "vorlage_rueckfall": "klassisch"
           }
         },
-        "hextom_sales_boost_usb_static_message_HTFgMM": {
-          "type": "shopify://apps/hextom-sales-boost/blocks/usb-static-message/00e81c42-8ae7-4b0b-b43d-99393b885fc4",
-          "settings": {}
-        },
-        "hextom_sales_boost_usb_stock_number_WiKiH4": {
-          "type": "shopify://apps/hextom-sales-boost/blocks/usb-stock-number/00e81c42-8ae7-4b0b-b43d-99393b885fc4",
-          "settings": {}
-        },
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
@@ -154,8 +146,6 @@
         "countdown",
         "variant_picker",
         "kartuu_geschenkgutscheine_gutschein_GV6hib",
-        "hextom_sales_boost_usb_static_message_HTFgMM",
-        "hextom_sales_boost_usb_stock_number_WiKiH4",
         "buy_buttons",
         "hextom_sales_boost_usb_payment_badge_i9xqGz",
         "description",

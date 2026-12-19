@@ -15,7 +15,6 @@
         "image_7N86aD": {
           "type": "image",
           "name": "4. Advent",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_4.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_4-mobil.jpg",
@@ -33,7 +32,7 @@
             "button_size": "large",
             "button_style_secondary": false,
             "button_alt_label": "Zu den Gutscheinen",
-            "button_alt_link": "",
+            "button_alt_link": "shopify://products/almivital-geschenkgutschein",
             "button_alt_size": "medium",
             "button_alt_style_secondary": false,
             "enable_highlight": false,
@@ -43,6 +42,7 @@
         "image_KKRiaY": {
           "type": "image",
           "name": "3. Advent",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_3.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_3-mobil.jpg",

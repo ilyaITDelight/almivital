@@ -12,6 +12,33 @@
     "slideshow_KpwNmr": {
       "type": "slideshow",
       "blocks": {
+        "image_KKRiaY": {
+          "type": "image",
+          "name": "Heiligabend VKF",
+          "settings": {
+            "image": "shopify://shop_images/Almivital-Shop-Heiligabend.jpg",
+            "image_mobile": "shopify://shop_images/Almivital-Shop-Heiligabend-mobil.jpg",
+            "image_position": "center center",
+            "text_box_position": "middle-left",
+            "subheading": "Persönliche Grüße",
+            "subheading_size": "h4",
+            "heading": "Ich wünsche Ihnen frohe & besinnliche Weihnachten",
+            "heading_size": "h0",
+            "heading_tag": "h2",
+            "text": "Von Herzen möchte ich mich für das gemeinsame Jahr 2026 bedanken und wünschen Ihnen, Ihrer Familie und Ihren Freunden ein besinnliches Weihnachtsfest. Als kleines Dankeschön zum Jahresabschluss können Sie <strong>vom 24.12.2026 bis zum 03.01.2027 versandkostenfrei </strong>bei uns bestellen.",
+            "text_size": "typeset2",
+            "button_label": "",
+            "button_link": "",
+            "button_size": "large",
+            "button_style_secondary": false,
+            "button_alt_label": "Jetzt stöbern",
+            "button_alt_link": "shopify://collections/all",
+            "button_alt_size": "medium",
+            "button_alt_style_secondary": false,
+            "enable_highlight": false,
+            "highlight_style": "marker"
+          }
+        },
         "image_7N86aD": {
           "type": "image",
           "name": "4. Advent",
@@ -33,34 +60,6 @@
             "button_style_secondary": false,
             "button_alt_label": "Zu den Gutscheinen",
             "button_alt_link": "shopify://products/almivital-geschenkgutschein",
-            "button_alt_size": "medium",
-            "button_alt_style_secondary": false,
-            "enable_highlight": false,
-            "highlight_style": "marker"
-          }
-        },
-        "image_KKRiaY": {
-          "type": "image",
-          "name": "Heiligabend VKF",
-          "disabled": true,
-          "settings": {
-            "image": "shopify://shop_images/Almivital-Shop-Heiligabend.jpg",
-            "image_mobile": "shopify://shop_images/Almivital-Shop-Heiligabend-mobil.jpg",
-            "image_position": "center center",
-            "text_box_position": "middle-left",
-            "subheading": "Persönliche Grüße",
-            "subheading_size": "h4",
-            "heading": "Ich wünsche Ihnen frohe & besinnliche Weihnachten",
-            "heading_size": "h0",
-            "heading_tag": "h2",
-            "text": "Von Herzen möchte ich mich für das gemeinsame Jahr 2026 bedanken und wünschen Ihnen, Ihrer Familie und Ihren Freunden ein besinnliches Weihnachtsfest. Als kleines Dankeschön zum Jahresabschluss können Sie <strong>vom 24.12.2026 bis zum 03.01.2027 versandkostenfrei </strong>bei uns bestellen.",
-            "text_size": "typeset2",
-            "button_label": "",
-            "button_link": "",
-            "button_size": "large",
-            "button_style_secondary": false,
-            "button_alt_label": "Jetzt stöbern",
-            "button_alt_link": "shopify://collections/all",
             "button_alt_size": "medium",
             "button_alt_style_secondary": false,
             "enable_highlight": false,
@@ -181,8 +180,8 @@
         }
       },
       "block_order": [
-        "image_7N86aD",
         "image_KKRiaY",
+        "image_7N86aD",
         "image_KKbFkM",
         "image_9U8QJj",
         "image_APa6YW",

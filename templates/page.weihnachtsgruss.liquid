@@ -1,0 +1,370 @@
+{%- comment -%}
+  Landingpage Weihnachtsgruß von Felix Neumann (Newsletter 23.12.2026)
+  Vorlage für die Seite /pages/weihnachtsgruss. Texte aus dem Newsletter.
+
+  VIDEO (Hochformat 9:16):
+    1. Felix-Neumann-Weihnachtsgruss.mp4 und Felix-Neumann-Weihnachtsgruss-Vorschau.jpg
+       unter Inhalt > Dateien hochladen.
+    2. Bei "video_file" unten den Link eintragen, den Shopify in Inhalt > Dateien für das Video
+       anzeigt ("Link kopieren", beginnt mit https://). Ein reiner Dateiname geht auch.
+  Alternativ bei "video_embed" einen YouTube- oder Vimeo-Link eintragen.
+  Solange beides leer ist, erscheint statt des Videos das Vorschaubild mit "Video folgt in Kürze".
+
+  Newsletter-Links:
+    JETZT MEINE WEIHNACHTSGRÜSSE ANSEHEN        -> /pages/weihnachtsgruss#video
+    JETZT ALMIVITAL LIEBLINGSPRODUKTE ENTDECKEN -> /pages/weihnachtsgruss#produkte
+{%- endcomment -%}
+{%- liquid
+  assign video_file = ''
+  assign video_embed = ''
+
+  assign poster = images['Felix-Neumann-Weihnachtsgruss-Vorschau.jpg']
+
+  assign video_src = ''
+  if video_file contains '://'
+    assign video_src = video_file
+  elsif video_file != blank
+    assign video_src = video_file | file_url
+  endif
+  assign embed_src = ''
+  if video_embed contains 'youtu'
+    assign yt_id = video_embed | split: 'v=' | last | split: '&' | first | split: 'youtu.be/' | last | split: '?' | first | split: '/shorts/' | last
+    assign embed_src = 'https://www.youtube-nocookie.com/embed/' | append: yt_id | append: '?rel=0&modestbranding=1'
+  elsif video_embed contains 'vimeo.com/'
+    assign vm_id = video_embed | split: 'vimeo.com/' | last | split: '?' | first
+    assign embed_src = 'https://player.vimeo.com/video/' | append: vm_id
+  endif
+
+  assign cat_list = 'gelenke-und-knochen|Gelenke & Muskeln;beine-und-venen-1|Beine & Venen;hausapotheke|Hausapotheke;beauty-und-wellness|Beauty & Wellness;fusspflege|Fußpflege' | split: ';'
+  assign source = collections['alle-produkte']
+  if source == blank or source.products_count == 0
+    assign source = collections.all
+  endif
+-%}
+
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-rating.css' | asset_url | stylesheet_tag }}
+{{ 'component-product-grid.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+
+<style>
+  /* Farben aus dem ALMIVITAL Shop-Design: Türkis, helles Aqua, Anthrazit, Montserrat; Rot nur als Weihnachts-Akzent (wie Versandkostenfrei-Störer im Shop) */
+  .xm-lp{--teal:#6dbbc3;--teal-dark:#4a9ea7;--teal-deep:#2f7f88;--aqua:#ebf6f9;--aqua-2:#d0ebed;--warm:#fbf7f1;--ink:#1a1b18;--text:#42474c;--muted:#71706f;--red:#c73a4b;--line:#d9e9ec;
+    color:var(--text);font-family:var(--font-body-family,Montserrat,sans-serif);line-height:1.65;overflow:hidden}
+  .xm-lp *,.xm-lp *::before,.xm-lp *::after{box-sizing:border-box}
+  .xm-lp h1,.xm-lp h2,.xm-lp h3{font-family:var(--font-heading-family,Montserrat,sans-serif);color:var(--ink);letter-spacing:0;margin:0;font-weight:500}
+  .xm-lp p{margin:0}
+  .xm-wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+  .xm-section{padding:72px 0}
+  .xm-center{text-align:center}
+  .xm-eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--teal-dark)}
+  .xm-h2{font-size:clamp(26px,3vw,38px);line-height:1.2;margin-top:10px!important}
+  .xm-lead{font-size:16px;max-width:680px;margin:14px auto 0!important}
+
+  .xm-btn,.xm-lp a.xm-btn{display:inline-flex;font-family:var(--font-body-family,Montserrat,sans-serif);align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#fff!important;text-decoration:none!important;
+    font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:17px 30px;border-radius:999px;border:0;cursor:pointer;
+    transition:background .15s ease,transform .15s ease;text-align:center;line-height:1.3}
+  .xm-btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+  .xm-btn--ghost,.xm-lp a.xm-btn--ghost{background:transparent;color:var(--ink)!important;border:1.5px solid var(--ink);padding:15.5px 28px}
+  .xm-btn--ghost:hover{background:var(--ink);color:#fff!important}
+  .xm-btn--light,.xm-lp a.xm-btn--light{background:#fff;color:var(--teal-deep)!important}
+  .xm-btn--light:hover{background:var(--aqua)}
+
+  /* Hero mit Video */
+  .xm-hero{position:relative;background:linear-gradient(180deg,var(--aqua) 0%,var(--aqua-2) 100%);padding:60px 0 72px}
+  .xm-hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+    background-image:radial-gradient(3px 3px at 8% 18%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 22% 62%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 36% 30%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 52% 12%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 60% 80%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 88% 14%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 94% 60%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 14% 88%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 46% 92%,#fff 50%,transparent 51%)}
+  .xm-hero .xm-wrap{position:relative}
+  .xm-hero__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;max-width:1080px;margin:0 auto}
+  .xm-hero h1{font-size:clamp(32px,4.2vw,52px);font-weight:400;line-height:1.12;margin-top:14px}
+  .xm-hero h1 em{font-style:normal;font-weight:600;color:var(--teal-dark)}
+  .xm-hero__sub{font-size:17px;margin-top:18px!important;max-width:520px}
+  .xm-hero__text .xm-trust{display:flex;flex-direction:column;gap:10px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;color:var(--ink)}
+  .xm-trust li{display:flex;align-items:center;gap:12px}
+  .xm-trust__ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--teal-dark)}
+  .xm-trust li b{font-weight:700}
+  .xm-video{position:relative;width:100%;max-width:360px;margin:0 auto;border-radius:24px;overflow:hidden;background:var(--ink);box-shadow:0 24px 60px rgba(47,127,136,.28);aspect-ratio:9/16;border:6px solid #fff}
+  .xm-video video,.xm-video iframe,.xm-video img{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;object-fit:cover}
+  .xm-video video{background:#000}
+  .xm-video__soon{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px;background:linear-gradient(180deg,rgba(26,27,24,.05),rgba(26,27,24,.55))}
+  .xm-video__soon span{display:inline-flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:50%;background:var(--teal);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+  .xm-video__soon strong{font-size:18px;font-weight:600;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+  .xm-video__cap{font-size:13px;color:var(--muted);margin-top:14px!important;text-align:center}
+  .xm-hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .xm-hero__media{position:relative}
+  .xm-stoerer{position:absolute;z-index:2;right:calc(50% - 230px);top:-18px;width:112px;height:112px;border-radius:50%;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    font-weight:700;font-size:13px;line-height:1.15;letter-spacing:.02em;text-transform:uppercase;box-shadow:0 10px 24px rgba(199,58,75,.35);transform:rotate(-8deg)}
+  .xm-stoerer small{display:block;font-size:11px;font-weight:600;margin-top:4px;text-transform:none;letter-spacing:0}
+
+  /* Versandkostenfrei */
+  .xm-ship{background:#fff}
+  .xm-ship__box{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;max-width:1000px;margin:0 auto;background:var(--aqua);border-radius:20px;padding:32px 38px}
+  .xm-ship__icon{width:84px;height:84px;border-radius:50%;background:#fff;color:var(--teal-dark);display:flex;align-items:center;justify-content:center}
+  .xm-ship__box h2{font-size:clamp(21px,2.4vw,28px);line-height:1.25;margin-top:8px!important}
+  .xm-ship__box h2 em{font-style:normal;font-weight:700;color:var(--teal-deep)}
+  .xm-ship__box p{margin-top:8px!important;font-size:15px}
+  .xm-ship__badge{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;border-radius:999px;padding:6px 14px}
+  .xm-ship__badge[hidden]{display:none}
+
+  /* Brief */
+  .xm-letter-section{background:var(--aqua)}
+  .xm-letter{position:relative;max-width:820px;margin:0 auto;background:#fff;border-radius:20px;padding:52px 56px;box-shadow:0 16px 40px rgba(47,127,136,.10)}
+  .xm-letter__deco{display:flex;justify-content:center;color:var(--teal);margin-bottom:6px}
+  .xm-letter .xm-h2{text-align:center}
+  .xm-letter p{font-size:16px;margin-top:16px!important}
+  .xm-letter__thanks{font-size:clamp(20px,2.6vw,26px)!important;font-weight:600;color:var(--teal-deep);text-align:center;margin:30px 0 14px!important;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .xm-letter__sign{margin-top:28px!important;font-style:italic}
+  .xm-letter__sign strong{display:block;font-style:normal;font-size:17px;font-weight:700;color:var(--ink)}
+
+  /* Produkte */
+  .xm-products{background:#fff}
+  .xm-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .xm-chip{font-family:var(--font-body-family,Montserrat,sans-serif);font-size:13px;font-weight:600;color:var(--ink);background:#fff;border:1px solid #c9dfe3;border-radius:999px;padding:9px 18px;cursor:pointer;transition:background .15s ease,border-color .15s ease,color .15s ease}
+  .xm-chip:hover{border-color:var(--teal)}
+  .xm-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .xm-count{font-size:13px;color:var(--muted);margin-top:14px!important}
+  .xm-products .xm-grid{margin-top:26px;text-align:left;line-height:normal}
+  .xm-grid > li[hidden]{display:none!important}
+  .xm-more{margin-top:36px}
+  .xm-more[hidden]{display:none}
+
+  /* QVC */
+  .xm-qvc{background:var(--warm)}
+  .xm-qvc__box{max-width:820px;margin:0 auto;display:flex;gap:22px;align-items:center;background:#fff;border-radius:18px;padding:26px 30px;border-left:4px solid var(--teal)}
+  .xm-qvc__icon{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--aqua);color:var(--teal-dark)}
+  .xm-qvc__box h3{font-size:18px;font-weight:600}
+  .xm-qvc__box p{margin-top:6px!important;font-size:15px}
+  .xm-qvc__box strong{color:var(--ink)}
+
+  /* Abschluss */
+  .xm-final{background:linear-gradient(135deg,var(--teal) 0%,var(--teal-deep) 100%);color:#fff}
+  .xm-final h2{color:#fff;font-weight:400}
+  .xm-final p{font-size:17px;max-width:760px;margin:16px auto 0!important;color:#eef8f9}
+  .xm-final .xm-eyebrow{color:#fff;opacity:.85}
+  .xm-final .xm-btn{margin-top:30px}
+  .xm-final__sign{font-style:italic;margin-top:22px!important}
+  .xm-final__sign strong{display:block;font-style:normal;color:#fff}
+
+  @media (max-width:989px){
+    .xm-hero__grid{grid-template-columns:1fr;gap:34px;text-align:center}
+    .xm-hero__sub{margin-left:auto;margin-right:auto}
+    .xm-hero__media{order:-1}
+    .xm-hero__text .xm-trust{align-items:center}
+    .xm-hero__cta{justify-content:center}
+    .xm-ship__box{grid-template-columns:auto 1fr;padding:28px}
+    .xm-ship__box .xm-btn{grid-column:1/-1;justify-self:start}
+  }
+  @media (max-width:749px){
+    .xm-section{padding:52px 0}
+    .xm-hero{padding:34px 0 50px}
+    .xm-hero__sub{font-size:16px}
+    .xm-video{max-width:290px;border-width:5px;border-radius:20px}
+    .xm-stoerer{right:6px;top:-10px;width:92px;height:92px;font-size:11px}
+    .xm-stoerer small{font-size:10px}
+    .xm-hero__text .xm-trust{font-size:14px;text-align:left;align-items:flex-start;max-width:320px;margin-left:auto;margin-right:auto}
+    .xm-hero__cta .xm-btn{width:100%}
+    .xm-ship__box{grid-template-columns:1fr;text-align:center;gap:14px;padding:28px 20px}
+    .xm-ship__icon{margin:0 auto;width:68px;height:68px}
+    .xm-ship__box .xm-btn{justify-self:stretch}
+    .xm-letter{padding:36px 22px}
+    .xm-filter{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:-20px;margin-right:-20px;padding:0 20px 6px;scrollbar-width:none}
+    .xm-filter::-webkit-scrollbar{display:none}
+    .xm-chip{flex:0 0 auto}
+    .xm-qvc__box{flex-direction:column;text-align:center;padding:24px 20px;border-left:0;border-top:4px solid var(--teal)}
+  }
+  @media (prefers-reduced-motion:reduce){.xm-lp *{transition:none!important}}
+</style>
+
+<div class="xm-lp" id="xm-lp">
+
+  {%- comment -%} HERO + VIDEO {%- endcomment -%}
+  <section class="xm-hero" id="video">
+    <div class="xm-wrap xm-hero__grid">
+      <div class="xm-hero__text">
+        <span class="xm-eyebrow">Frohe Weihnachten von ALMIVITAL</span>
+        <h1>Meine persönlichen <em>Weihnachtsgrüße</em> an&nbsp;Sie</h1>
+        <p class="xm-hero__sub">Ich habe Ihnen eine kleine Videobotschaft aufgenommen, in der ich mich noch einmal persönlich bei Ihnen bedanken und Ihnen frohe Weihnachten wünschen möchte.</p>
+        <ul class="xm-trust">
+          <li><span class="xm-trust__ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></span><span><b>Versandkostenfrei</b> vom 24.12.2026 bis 03.01.2027</span></li>
+          <li><span class="xm-trust__ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></span><span><b>28.12. live bei QVC:</b> Gelenkfit-Gel mit CBD</span></li>
+        </ul>
+        <div class="xm-hero__cta">
+          <a class="xm-btn" href="#produkte">Jetzt Lieblingsprodukte entdecken</a>
+          <a class="xm-btn xm-btn--ghost" href="#gruss">Weihnachtsbrief lesen</a>
+        </div>
+      </div>
+
+      <div class="xm-hero__media">
+        <div class="xm-stoerer">Versand&shy;kostenfrei<small>24.12.–03.01.</small></div>
+        <div class="xm-video">
+          {%- if video_src != blank -%}
+            <video controls playsinline preload="metadata"{% if poster != blank %} poster="{{ poster | image_url: width: 720 }}"{% endif %}>
+              <source src="{{ video_src }}{% if poster == blank %}#t=0.1{% endif %}" type="video/mp4">
+            </video>
+          {%- elsif embed_src != blank -%}
+            <iframe src="{{ embed_src }}" title="Weihnachtsgrüße von Felix Neumann" loading="lazy" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>
+          {%- else -%}
+            {%- if poster != blank -%}{{ poster | image_url: width: 720 | image_tag: alt: '' }}{%- endif -%}
+            <div class="xm-video__soon">
+              <span><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.29A1 1 0 0 0 8 5.14z"/></svg></span>
+              <strong>Die Videobotschaft folgt in Kürze</strong>
+            </div>
+          {%- endif -%}
+        </div>
+        <p class="xm-video__cap">Felix Neumann, Gründer und Geschäftsführer von ALMIVITAL</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} VERSANDKOSTENFREI {%- endcomment -%}
+  <section class="xm-section xm-ship" id="versandkostenfrei" data-xm-ship>
+    <div class="xm-wrap">
+      <div class="xm-ship__box">
+        <div class="xm-ship__icon"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg></div>
+        <div>
+          <span class="xm-ship__badge" data-xm-ship-badge hidden></span>
+          <h2>Ein kleines Weihnachtsgeschenk: <em>Versandkostenfrei</em> vom 24.12.2026 bis 03.01.2027</h2>
+          <p>Als Dankeschön für Ihre Treue übernehmen wir die Versandkosten für alle Bestellungen im ALMIVITAL Online-Shop, ganz gleich, ob Sie Ihre Lieblingsprodukte nachbestellen oder sich nach den Feiertagen etwas Gutes gönnen möchten.</p>
+        </div>
+        <a class="xm-btn" href="#produkte">Jetzt stöbern</a>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} PERSÖNLICHER BRIEF {%- endcomment -%}
+  <section class="xm-section xm-letter-section" id="gruss">
+    <div class="xm-wrap">
+      <div class="xm-letter">
+        <div class="xm-letter__deco"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></div>
+        <h2 class="xm-h2">Liebe ALMIVITAL Familie,</h2>
+        <p>Weihnachten steht vor der Tür und bevor die Feiertage beginnen, möchte ich mich noch einmal ganz persönlich bei Ihnen melden.</p>
+        <p>2026 war ein besonderes und ereignisreiches Jahr für uns bei ALMIVITAL. Wir durften neue Produkte vorstellen, viele schöne Momente mit Ihnen teilen und haben immer wieder erlebt, wie großartig Ihre Unterstützung und Ihr Vertrauen sind.</p>
+        <p class="xm-letter__thanks">Dafür möchte ich Ihnen von Herzen DANKE sagen!</p>
+        <p>Gerade zu Weihnachten wünsche ich Ihnen, dass Sie den Alltag ein wenig hinter sich lassen können. Genießen Sie die gemeinsame Zeit mit Ihrer Familie, Ihren Freunden und den Menschen, die Ihnen besonders am Herzen liegen.</p>
+        <p>Ich hoffe, Sie finden Momente der Ruhe, können neue Kraft tanken und die Feiertage ganz nach Ihren Wünschen verbringen.</p>
+        <p>Ich wünsche Ihnen und Ihren Liebsten ein wunderschönes, friedliches und besinnliches Weihnachtsfest, erholsame Feiertage und schon jetzt einen guten und vor allem gesunden Start ins neue Jahr 2027!</p>
+        <p>Vielen Dank, dass Sie Teil unserer ALMIVITAL Familie sind. Ich freue mich darauf, auch im kommenden Jahr gemeinsam mit Ihnen viele schöne Momente zu erleben!</p>
+        <p class="xm-letter__sign">Herzliche Weihnachtsgrüße<strong>Ihr Felix Neumann</strong>Gründer und Geschäftsführer von ALMIVITAL</p>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ALLE PRODUKTE {%- endcomment -%}
+  <section class="xm-section xm-products" id="produkte">
+    <div class="page-width xm-center">
+      <span class="xm-eyebrow">Zum Stöbern</span>
+      <h2 class="xm-h2">Entdecken Sie Ihre ALMIVITAL Lieblingsprodukte</h2>
+      <p class="xm-lead">Vom 24.12.2026 bis 03.01.2027 liefern wir alle Bestellungen versandkostenfrei. Füllen Sie Ihre Vorräte auf oder gönnen Sie sich nach den Feiertagen etwas Gutes.</p>
+
+      <div class="xm-filter" role="group" aria-label="Produkte filtern">
+        <button type="button" class="xm-chip" data-xm-filter="alle" aria-pressed="true">Alle Produkte</button>
+        {%- for c in cat_list -%}
+          {%- assign cp = c | split: '|' -%}
+          <button type="button" class="xm-chip" data-xm-filter="{{ cp[0] }}" aria-pressed="false">{{ cp[1] }}</button>
+        {%- endfor -%}
+      </div>
+      <p class="xm-count" data-xm-count aria-live="polite"></p>
+
+      {%- comment -%}
+        Produktkarten kommen aus dem Theme (Be Yours, Snippet "card-product"), genau wie auf den Kollektionsseiten.
+        Optionen wie in sections/main-collection-product-grid.liquid.
+      {%- endcomment -%}
+      <ul class="xm-grid product-grid flex-grid flex-grid--2-col flex-grid--3-col-tablet flex-grid--4-col-desktop" role="list" data-xm-grid>
+        {%- paginate source.products by 250 -%}
+          {%- for p in source.products -%}
+            {%- if p.available == false or p.price == 0 or p.gift_card? -%}{%- continue -%}{%- endif -%}
+            {%- capture cats -%}{% for c in p.collections %} {{ c.handle }}{% endfor %} {% endcapture -%}
+            <li class="flex-grid__item" data-xm-cats="alle{{ cats | escape }}">
+              {%- render 'card-product',
+                card_product: p,
+                card_collection: source,
+                media_size: 'square',
+                show_secondary_image: true,
+                show_quick_buy: true,
+                show_vendor: false,
+                show_rating: true,
+                enable_quick_view: true,
+                enable_color_swatches: false,
+                enable_countdown: false,
+                enable_image_fill: false,
+                show_product_highlights: false,
+                lazy_load: true,
+                columns_mobile: '2'
+              -%}
+            </li>
+          {%- endfor -%}
+        {%- endpaginate -%}
+      </ul>
+      <div class="xm-more" data-xm-more hidden><button type="button" class="xm-btn xm-btn--ghost">Weitere Produkte anzeigen</button></div>
+    </div>
+  </section>
+
+  {%- comment -%} QVC-AUSBLICK {%- endcomment -%}
+  <section class="xm-section xm-qvc">
+    <div class="xm-wrap">
+      <div class="xm-qvc__box">
+        <div class="xm-qvc__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/></svg></div>
+        <div>
+          <h3>Ein kleiner Ausblick für unsere QVC-Kunden</h3>
+          <p>Auch unser nächstes QVC-Tagesangebot steht an: Am <strong>28.12. live bei QVC</strong> mit dem <strong>Gelenkfit-Gel mit CBD</strong> (Art.-Nr. 279066). Freuen Sie sich auf ein besonderes Angebot!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {%- comment -%} ABSCHLUSS {%- endcomment -%}
+  <section class="xm-section xm-final xm-center">
+    <div class="xm-wrap">
+      <span class="xm-eyebrow">Frohe Weihnachten</span>
+      <h2 class="xm-h2">Erholsame Feiertage und einen gesunden Start ins Jahr 2027!</h2>
+      <p>Vielen Dank, dass Sie Teil unserer ALMIVITAL Familie sind. Ich freue mich darauf, auch im kommenden Jahr gemeinsam mit Ihnen viele schöne Momente zu erleben.</p>
+      <p class="xm-final__sign">Herzliche Weihnachtsgrüße<strong>Ihr Felix Neumann</strong></p>
+      <a class="xm-btn xm-btn--light" href="#produkte">Jetzt versandkostenfrei bestellen</a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var SHIP_START = new Date('2026-12-24T00:00:00+01:00').getTime();
+  var SHIP_END = new Date('2027-01-03T23:59:59+01:00').getTime();
+  var PAGE_SIZE = 24;
+  var root = document.getElementById('xm-lp');
+  if (!root) return;
+
+  // Versandkostenfrei: Hinweis je nach Datum
+  var now = Date.now();
+  var badge = root.querySelector('[data-xm-ship-badge]');
+  if (now < SHIP_START) { badge.textContent = 'Ab morgen'; badge.hidden = false; }
+  else if (now <= SHIP_END) { badge.textContent = 'Jetzt gültig'; badge.hidden = false; }
+  else { root.querySelectorAll('[data-xm-ship], .xm-lead').forEach(function (el) { el.hidden = true; }); }
+
+  // Filter + "Weitere anzeigen"
+  var cards = Array.prototype.slice.call(root.querySelectorAll('[data-xm-cats]'));
+  var chips = root.querySelectorAll('[data-xm-filter]');
+  var more = root.querySelector('[data-xm-more]');
+  var count = root.querySelector('[data-xm-count]');
+  var current = 'alle', shown = PAGE_SIZE;
+  function apply() {
+    var matches = cards.filter(function (c) { return (' ' + c.getAttribute('data-xm-cats') + ' ').indexOf(' ' + current + ' ') > -1; });
+    cards.forEach(function (c) { c.hidden = true; });
+    matches.forEach(function (c, i) { c.hidden = i >= shown; });
+    more.hidden = matches.length <= shown;
+    count.textContent = matches.length + (matches.length === 1 ? ' Produkt' : ' Produkte');
+  }
+  // Kategorien ohne Treffer ausblenden
+  chips.forEach(function (chip) {
+    var f = chip.getAttribute('data-xm-filter');
+    if (f !== 'alle' && !cards.some(function (c) { return (' ' + c.getAttribute('data-xm-cats') + ' ').indexOf(' ' + f + ' ') > -1; })) chip.hidden = true;
+    chip.addEventListener('click', function () {
+      current = f; shown = PAGE_SIZE;
+      chips.forEach(function (x) { x.setAttribute('aria-pressed', x === chip ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  more.querySelector('button').addEventListener('click', function () { shown += PAGE_SIZE; apply(); });
+  apply();
+
+})();
+</script>

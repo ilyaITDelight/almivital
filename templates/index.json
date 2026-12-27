@@ -15,6 +15,7 @@
         "image_KKRiaY": {
           "type": "image",
           "name": "Heiligabend VKF",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Heiligabend.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Heiligabend-mobil.jpg",
@@ -42,6 +43,7 @@
         "image_7N86aD": {
           "type": "image",
           "name": "4. Advent",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Shop-Adventsangebot_4.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Shop-Adventsangebot_4-mobil.jpg",
@@ -97,7 +99,6 @@
         "image_9U8QJj": {
           "type": "image",
           "name": "VKF 27.12.",
-          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/Almivital-Aktion-VKF-Dezember.jpg",
             "image_mobile": "shopify://shop_images/Almivital-Aktion-VKF-Dezember-mobil.jpg",

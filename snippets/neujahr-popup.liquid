@@ -1,0 +1,147 @@
+{%- comment -%}
+  Popup Neujahrsgruß von Felix Neumann (bis 15.01.2027 23:59).
+  Erscheint direkt beim Öffnen des Shops (nach dem Cookie-Banner), einmal pro Besucher.
+  Video startet stumm mit Untertiteln, "Ton an" schaltet den Ton zu.
+  Einbinden in layout/theme.liquid vor </body>:  {% render 'neujahr-popup' %}
+{%- endcomment -%}
+{%- liquid
+  assign ny_video_url = 'https://cdn.shopify.com/videos/c/o/v/1645c69a77364a46b7dad11102340d93.mp4'
+  assign ny_skip = false
+  if request.design_mode or request.page_type == 'cart' or request.page_type == 'password' or request.page_type == 'gift_card' or request.page_type contains 'customers'
+    assign ny_skip = true
+  endif
+-%}
+{%- unless ny_skip -%}
+<style>
+  .ny-pop{padding:0;border:0;border-radius:22px;width:calc(100% - 32px);max-width:880px;max-height:calc(100dvh - 32px);overflow:auto;background:#fff;color:#3d4446;box-shadow:0 30px 80px rgba(20,40,44,.35);font-family:var(--font-body-family);line-height:1.6}
+  .ny-pop::backdrop{background:rgba(20,40,44,.6)}
+  .ny-pop[open]{animation:ny-pop-in .35s ease-out}
+  @keyframes ny-pop-in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .ny-pop *{box-sizing:border-box}
+  .ny-pop__inner{position:relative;display:grid;grid-template-columns:auto 1fr}
+  .ny-pop__media{position:relative;background:linear-gradient(160deg,#ebf6f9,#d0ebed);padding:22px;display:flex;align-items:center;justify-content:center}
+  .ny-pop__frame{position:relative;height:min(560px,calc(100dvh - 90px));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#cfe6ea;box-shadow:0 14px 34px rgba(47,127,136,.25)}
+  .ny-pop__frame video{display:block;width:100%;height:100%;object-fit:cover}
+  .ny-pop__sound{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;white-space:nowrap;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#1a1b18;font-family:inherit;font-size:13px;font-weight:700;padding:10px 16px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .ny-pop__sound:hover{background:#fff}
+  .ny-pop__sound[hidden]{display:none}
+  .ny-pop__body{padding:40px 38px 28px;display:flex;flex-direction:column;justify-content:center}
+  .ny-pop__close{position:absolute;right:12px;top:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#1a1b18;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .ny-pop__close:hover{background:#fff}
+  .ny-pop__close:focus{outline:none}
+  .ny-pop__close:focus-visible{outline:2px solid #4a9ea7;outline-offset:2px}
+  .ny-pop__eyebrow{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#4a9ea7}
+  .ny-pop__title{font-family:var(--font-heading-family);font-size:30px;font-weight:500;line-height:1.18;color:#1a1b18;margin:10px 0 0;letter-spacing:0}
+  .ny-pop__title em{font-style:normal;color:#4a9ea7}
+  .ny-pop__text p{font-size:15px;margin:12px 0 0}
+  .ny-pop__text strong{color:#1a1b18;font-weight:600}
+  .ny-pop__sign{margin-top:16px;font-size:13px;color:#6b7577}
+  .ny-pop__sign strong{display:block;font-size:16px;color:#1a1b18}
+  .ny-pop__cta,.ny-pop a.ny-pop__cta{display:block;margin-top:22px;background:#6dbbc3;color:#fff!important;text-decoration:none!important;text-align:center;font-weight:600;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:16px 20px;border-radius:999px;box-shadow:0 10px 22px rgba(109,187,195,.35);transition:background .15s ease;border:0;width:100%;cursor:pointer;font-family:inherit}
+  .ny-pop__cta:hover{background:#4a9ea7}
+  @media (max-width:749px){
+    .ny-pop{border-radius:18px;max-width:480px}
+    .ny-pop__inner{grid-template-columns:1fr}
+    .ny-pop__media{padding:16px 16px 0;background:linear-gradient(180deg,#ebf6f9,#fff)}
+    .ny-pop__frame{height:min(400px,44dvh)}
+    .ny-pop__body{padding:16px 20px 20px;text-align:center}
+    .ny-pop__title{font-size:23px;margin-top:6px}
+    .ny-pop__text{text-align:left}
+    .ny-pop__text p{font-size:14px;margin-top:8px}
+    .ny-pop__text .ny-pop__more{display:none}
+    .ny-pop__sign{text-align:left}
+    .ny-pop__cta{margin-top:16px;padding:14px 16px;font-size:13px;letter-spacing:.14em}
+  }
+  @media (prefers-reduced-motion:reduce){.ny-pop[open]{animation:none}}
+</style>
+
+<dialog class="ny-pop" id="ny-pop" aria-labelledby="ny-pop-title">
+  <div class="ny-pop__inner">
+    <button type="button" class="ny-pop__close" data-ny-pop-close aria-label="Schließen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <div class="ny-pop__media">
+      <div class="ny-pop__frame">
+        <video playsinline muted loop preload="none" data-src="{{ ny_video_url }}" aria-label="Neujahrsgruß von Felix Neumann"></video>
+        <button type="button" class="ny-pop__sound" data-ny-pop-sound><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Mit Ton ansehen</button>
+      </div>
+    </div>
+    <div class="ny-pop__body">
+      <span class="ny-pop__eyebrow">Frohes neues Jahr 2027</span>
+      <h2 class="ny-pop__title" id="ny-pop-title">Danke, dass Sie 2026 <em>dabei waren!</em></h2>
+      <div class="ny-pop__text">
+        <p>2026 war das erfolgreichste Jahr in zehn Jahren ALMIVITAL-Geschichte. Das verdanken wir Ihnen: Ihren Bestellungen, Ihrem Feedback und Ihrem Vertrauen. Dafür sage ich von Herzen Danke.</p>
+        <p class="ny-pop__more">Ich bin schon sehr gespannt auf 2027 und auf alles, was wir gemeinsam erleben werden, mit neuen Produkten und vielen neuen Ideen.</p>
+        <p><strong>Ich wünsche Ihnen und Ihren Liebsten ein frohes neues Jahr, viel Gesundheit und viel Glück!</strong></p>
+      </div>
+      <p class="ny-pop__sign"><strong>Ihr Felix Neumann</strong>Gründer und Geschäftsführer von ALMIVITAL</p>
+      <button type="button" class="ny-pop__cta" data-ny-pop-close>Weiter zum Shop</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var END = new Date('2027-01-15T23:59:59+01:00').getTime();
+  var KEY = 'neujahrPopup2027';
+  if (Date.now() > END) return;
+  var dlg = document.getElementById('ny-pop');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+  var v = dlg.querySelector('video'), snd = dlg.querySelector('[data-ny-pop-sound]');
+  if (!v || !v.getAttribute('data-src') || v.getAttribute('data-src').indexOf('http') !== 0) return;
+
+  function visible(el) {
+    var r = el.getBoundingClientRect();
+    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= window.innerHeight) return false;
+    var c = getComputedStyle(el);
+    return c.visibility !== 'hidden' && c.opacity !== '0' && c.display !== 'none';
+  }
+  // Zuerst Cookie-Banner oder ein anderes offenes Fenster abwarten
+  function busy() {
+    var ib = document.getElementById('iubenda-cs-banner');
+    if (ib && visible(ib)) return true;
+    var modals = document.querySelectorAll('[aria-modal="true"], dialog[open]');
+    for (var i = 0; i < modals.length; i++) { if (modals[i] !== dlg && visible(modals[i])) return true; }
+    return false;
+  }
+
+  // Cookie-Banner (iubenda): Ohne gespeicherte Einwilligung erst warten, bis der Banner da war und wieder weg ist
+  var consentSet = /(^|; )_iub_cs-/.test(document.cookie), bannerSeen = false, start = Date.now();
+  var done = false;
+  function open() {
+    if (done) return;
+    var ib = document.getElementById('iubenda-cs-banner');
+    var ibOpen = !!(ib && visible(ib));
+    if (ibOpen) bannerSeen = true;
+    var waitBanner = !consentSet && !bannerSeen && !/(^|; )_iub_cs-/.test(document.cookie) && Date.now() - start < 6000;
+    if (ibOpen || waitBanner || busy()) { if (Date.now() - start < 120000) setTimeout(open, 350); return; }
+    done = true;
+    v.src = v.getAttribute('data-src');
+    try { dlg.showModal(); } catch (e) { return; }
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  }
+
+  function close() {
+    try { v.pause(); } catch (e) {}
+    if (dlg.open) dlg.close();
+  }
+  dlg.addEventListener('close', function () { try { v.pause(); } catch (e) {} });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg || e.target.closest('[data-ny-pop-close]')) close();
+  });
+  snd.addEventListener('click', function () {
+    snd.hidden = true;
+    v.loop = false;
+    v.muted = false;
+    v.controls = true;
+    try { v.currentTime = 0; } catch (e) {}
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(open, 300); });
+  else setTimeout(open, 300);
+})();
+</script>
+{%- endunless -%}

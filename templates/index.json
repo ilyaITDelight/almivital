@@ -9,7 +9,14 @@
  */
 {
   "sections": {
+    "neujahr_gruss": {
+      "type": "neujahr-gruss",
+      "settings": {
+        "video": "shopify://files/videos/ALMIVITAL-Neujahrsgruss-2027.mp4"
+      }
+    },
     "slideshow_KpwNmr": {
+      "disabled": true,
       "type": "slideshow",
       "blocks": {
         "image_KKRiaY": {
@@ -665,6 +672,7 @@
     }
   },
   "order": [
+    "neujahr_gruss",
     "slideshow_KpwNmr",
     "1730035322db4399cc",
     "featured_collection_M9e9aL",
